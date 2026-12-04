@@ -134,6 +134,12 @@ body.intro-lock { overflow: hidden; }
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
+  transition: color 0.45s ease;
+}
+
+/* the name blushes on hover: a soft dusty rose, the only touch of color on the page chrome */
+@media (hover: hover) {
+  .hero h1:hover { color: #e8a5b8; }
 }
 
 .hero p {
