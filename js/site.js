@@ -3,7 +3,7 @@
 const $=i=>document.getElementById(i),root=document.documentElement,sl=$('sl'),nav=$('nav'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(root.classList.contains('enter')){sl.classList.add('go');requestAnimationFrame(()=>requestAnimationFrame(()=>{root.classList.remove('enter');setTimeout(()=>sl.classList.remove('go'),700)}))}
 addEventListener('pageshow',v=>{if(v.persisted)sl.className=''});
-let last=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-last)>6){nav.classList.toggle('fix',y<last&&y>innerHeight*.9);last=y}},{passive:true});
+let last=scrollY;if(nav)addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-last)>6){nav.classList.toggle('fix',y<last&&y>innerHeight*.9);last=y}},{passive:true});
 /* the floating menu: light over the wall, darker over the pages, away once the contact section is reached */
 const bar=$('bar');if(bar){const f=()=>{const y=bar.offsetTop+bar.offsetHeight/2;bar.classList.toggle('paper',$('home').getBoundingClientRect().bottom<y);bar.classList.toggle('off',$('contact').getBoundingClientRect().top<y)};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 const doors=$('doors'),cap=$('cap');let touch=false;
