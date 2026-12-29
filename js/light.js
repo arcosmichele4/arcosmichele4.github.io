@@ -28,7 +28,7 @@ float a=smoothstep(-so,so,cx+.20*f)*(1.-smoothstep(-so,so,cx-.17*f));
 a+=smoothstep(-so,so,cx-.215*f)*(1.-smoothstep(-so,so,cx-.30*f))*.72;
 a*=smoothstep(.27,.50,yy)*(1.-smoothstep(.80,.96,u.y)*.9);
 float L=a*mix(.56,1.,shade(vec2(cx,along)+9.,1.45));
-vec3 warm=mix(vec3(1.,.79,.57),vec3(1.,.63,.41),d);
+vec3 warm=vec3(1.,.71,.49);
 vec3 cw=mix(vec3(.365,.262,.182),vec3(.72,.555,.41),H);
 vec2 q=vec2(cx,yy-.60);float g=exp(-dot(q*vec2(1.5,1.35),q*vec2(1.5,1.35))*2.2);
 vec3 o=cw*(vec3(.195,.156,.128)+warm*g*.15)*(1.+rel*.7);
