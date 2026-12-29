@@ -26,7 +26,7 @@ const m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);if(m&&(m[3]===undef
 if(e.matches('.hero,.talk'))return 0}
 return 1};
 let x=0,y=0,X=0,Y=0,on=false,r=0,lt=false,due=false;
-const tone=()=>{due=false;if(!on)return;const v=under(X,Y);lt=lt?v<.58:v<.48;d.classList.toggle('lt',lt);const e=document.elementFromPoint(X,Y);d.classList.toggle('hot',!!e&&!!e.closest('a,button'))};
+const tone=()=>{due=false;if(!on)return;const v=under(X,Y);lt=lt?v<.58:v<.48;d.classList.toggle('lt',lt)};
 const ask=()=>{if(!due){due=true;requestAnimationFrame(tone)}};
 const step=()=>{const k=calm?1:.42;x+=(X-x)*k;y+=(Y-y)*k;d.style.transform=`translate(${x}px,${y}px)`;r=Math.abs(X-x)+Math.abs(Y-y)>.2?requestAnimationFrame(step):0};
 const go=(a,b)=>{X=a;Y=b;if(!on){on=true;x=X;y=Y;root.classList.add('ball');d.classList.add('in-use')}if(!r)r=requestAnimationFrame(step);ask()};
