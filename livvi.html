@@ -17,13 +17,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&family=Tenor+Sans&display=swap">
-<link rel="stylesheet" href="css/site.css?v=114">
-<script>try{if(sessionStorage.getItem('slide')){sessionStorage.removeItem('slide');document.documentElement.classList.add('enter')}}catch(e){}</script>
+<link rel="stylesheet" href="css/site.css?v=115">
+<script>try{const s=sessionStorage.getItem('slide');if(s){sessionStorage.removeItem('slide');document.documentElement.classList.add(s=='photo'?'opened':'enter')}}catch(e){}</script>
 </head>
 <body>
 <header class="nav" id="nav"><a href="index.html"><span>Michele Arcos</span></a><a href="index.html#work"><span>Work</span></a><a href="index.html#about"><span>About</span></a><a href="index.html#contact"><span>Contact</span></a></header>
 <main>
-<div class="head"><section><p>UX - UI design</p><div><h1>Livvi</h1><p style="margin-top:1em">A mobile app that helps students find housing and compatible flatmates when they move to a new city to study. Academic project for Proyectos IV at U-tad, from desk research and interviews to a working prototype.</p></div></section><img src="img/livvi-mockup_icon.webp" srcset="img/livvi-mockup_icon-s.webp 1000w, img/livvi-mockup_icon.webp 2000w" sizes="(max-width:760px) 100vw, 60vw" width="2000" height="1334" alt="Livvi" fetchpriority="high"></div>
+<div class="head"><img src="img/livvi-mockup_icon.webp" srcset="img/livvi-mockup_icon-s.webp 1000w, img/livvi-mockup_icon.webp 2000w" sizes="max(100vw,130vh)" width="2000" height="1334" alt="Livvi" style="object-position:72% 50%" fetchpriority="high" decoding="sync"><h1>Livvi</h1></div>
+<div class="lead"><p>UX - UI design</p><div><p>A mobile app that helps students find housing and compatible flatmates when they move to a new city to study. Academic project for Proyectos IV at U-tad, from desk research and interviews to a working prototype.</p></div></div>
 <div class="body">
 <div class="t"><h2>The problem</h2><div><p>Finding suitable housing is hard for students who move away from home to study. High demand keeps prices up in university cities, listings are scattered across platforms that were not built for students, and the lack of verified information makes it easy to run into scams or misleading ads. On top of that, the stress of the search often bleeds into the rest of the move.</p></div></div>
 <div class="r full"><div style="flex:1.500 1 0"><img src="img/livvi-mockup_screens.webp" srcset="img/livvi-mockup_screens-s.webp 1000w, img/livvi-mockup_screens.webp 2000w" sizes="100vw" width="2000" height="1333" alt="Livvi" loading="lazy" decoding="async"></div></div>
@@ -42,6 +43,6 @@
 <a class="next" href="san-isidro.html"><div><p>Next project</p><h2>San Isidro 2025</h2></div><span><img src="img/covers-san-isidro.webp" srcset="img/covers-san-isidro-s.webp 1000w, img/covers-san-isidro.webp 1200w" sizes="60vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></span></a>
 </main>
 <div id="sl" aria-hidden="true"><i></i><i></i></div>
-<script src="js/site.js?v=114"></script>
+<script src="js/site.js?v=115"></script>
 </body>
 </html>

@@ -17,13 +17,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&family=Tenor+Sans&display=swap">
-<link rel="stylesheet" href="css/site.css?v=114">
-<script>try{if(sessionStorage.getItem('slide')){sessionStorage.removeItem('slide');document.documentElement.classList.add('enter')}}catch(e){}</script>
+<link rel="stylesheet" href="css/site.css?v=115">
+<script>try{const s=sessionStorage.getItem('slide');if(s){sessionStorage.removeItem('slide');document.documentElement.classList.add(s=='photo'?'opened':'enter')}}catch(e){}</script>
 </head>
 <body>
 <header class="nav" id="nav"><a href="index.html"><span>Michele Arcos</span></a><a href="index.html#work"><span>Work</span></a><a href="index.html#about"><span>About</span></a><a href="index.html#contact"><span>Contact</span></a></header>
 <main>
-<div class="head"><section><p>Packaging</p><div><h1>XOKO</h1><p style="margin-top:1em">Brand identity and packaging design for XOKO, a fictional chocolate brand that reinterprets traditional chocolate packaging through a bold, playful and original visual identity.</p></div></section><img src="img/xoko-1.webp" srcset="img/xoko-1-s.webp 1000w, img/xoko-1.webp 1920w" sizes="(max-width:760px) 100vw, 60vw" width="1920" height="1279" alt="XOKO" fetchpriority="high"></div>
+<div class="head"><img src="img/xoko-1.webp" srcset="img/xoko-1-s.webp 1000w, img/xoko-1.webp 1920w" sizes="max(100vw,130vh)" width="1920" height="1279" alt="XOKO" style="object-position:50% 50%" fetchpriority="high" decoding="sync"><h1>XOKO</h1></div>
+<div class="lead"><p>Packaging</p><div><p>Brand identity and packaging design for XOKO, a fictional chocolate brand that reinterprets traditional chocolate packaging through a bold, playful and original visual identity.</p></div></div>
 <div class="body">
 <div class="r full"><div style="flex:1.498 1 0"><img src="img/xoko-2.webp" srcset="img/xoko-2-s.webp 1000w, img/xoko-2.webp 1535w" sizes="100vw" width="1535" height="1025" alt="XOKO" loading="lazy" decoding="async"></div></div>
 <div class="r e"><div style="flex:1.500 1 0"><img src="img/xoko-cover.webp" srcset="img/xoko-cover-s.webp 1000w, img/xoko-cover.webp 2400w" sizes="(max-width:760px) 100vw, 64vw" width="2400" height="1600" alt="XOKO" loading="lazy" decoding="async"></div></div>
@@ -32,7 +33,7 @@
 <a class="next" href="madma.html"><div><p>Next project</p><h2>MADMA</h2></div><span><img src="img/covers-madma.webp" srcset="img/covers-madma-s.webp 1000w, img/covers-madma.webp 1200w" sizes="60vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></span></a>
 </main>
 <div id="sl" aria-hidden="true"><i></i><i></i></div>
-<script src="js/site.js?v=114"></script>
+<script src="js/site.js?v=115"></script>
 <script src="js/film.js?v=100"></script>
 </body>
 </html>

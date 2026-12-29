@@ -17,13 +17,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&family=Tenor+Sans&display=swap">
-<link rel="stylesheet" href="css/site.css?v=114">
-<script>try{if(sessionStorage.getItem('slide')){sessionStorage.removeItem('slide');document.documentElement.classList.add('enter')}}catch(e){}</script>
+<link rel="stylesheet" href="css/site.css?v=115">
+<script>try{const s=sessionStorage.getItem('slide');if(s){sessionStorage.removeItem('slide');document.documentElement.classList.add(s=='photo'?'opened':'enter')}}catch(e){}</script>
 </head>
 <body>
 <header class="nav" id="nav"><a href="index.html"><span>Michele Arcos</span></a><a href="index.html#work"><span>Work</span></a><a href="index.html#about"><span>About</span></a><a href="index.html#contact"><span>Contact</span></a></header>
 <main>
-<div class="head"><section><p>Brand identity</p><div><h1>SOL &amp; SAL</h1><p style="margin-top:1em">Brand identity and visual design for SOL &amp; SAL, a fictional Mediterranean lifestyle brand focused on beach accessories. The identity evokes a sense of calm, relaxation and understated elegance through a simple and timeless aesthetic.</p></div></section><img src="img/sol-sal-cover.webp" srcset="img/sol-sal-cover-s.webp 1000w, img/sol-sal-cover.webp 2400w" sizes="(max-width:760px) 100vw, 60vw" width="2400" height="1599" alt="SOL &amp; SAL" fetchpriority="high"></div>
+<div class="head"><img src="img/sol-sal-cover.webp" srcset="img/sol-sal-cover-s.webp 1000w, img/sol-sal-cover.webp 2400w" sizes="max(100vw,130vh)" width="2400" height="1599" alt="SOL &amp; SAL" style="object-position:52% 50%" fetchpriority="high" decoding="sync"><h1>SOL &amp; SAL</h1></div>
+<div class="lead"><p>Brand identity</p><div><p>Brand identity and visual design for SOL &amp; SAL, a fictional Mediterranean lifestyle brand focused on beach accessories. The identity evokes a sense of calm, relaxation and understated elegance through a simple and timeless aesthetic.</p></div></div>
 <div class="body">
 <div class="r three"><div style="flex:0.800 1 0"><img src="img/sol-sal-1.webp" srcset="img/sol-sal-1-s.webp 1000w, img/sol-sal-1.webp 1122w" sizes="(max-width:760px) 50vw, 33vw" width="1122" height="1402" alt="SOL &amp; SAL" loading="lazy" decoding="async"></div><div style="flex:0.800 1 0"><img src="img/sol-sal-3.webp" srcset="img/sol-sal-3-s.webp 1000w, img/sol-sal-3.webp 1122w" sizes="(max-width:760px) 50vw, 33vw" width="1122" height="1402" alt="SOL &amp; SAL" loading="lazy" decoding="async"></div><div style="flex:0.802 1 0"><img src="img/sol-sal-4.webp" srcset="img/sol-sal-4-s.webp 1000w, img/sol-sal-4.webp 1123w" sizes="(max-width:760px) 50vw, 33vw" width="1123" height="1400" alt="SOL &amp; SAL" loading="lazy" decoding="async"></div></div>
 <div class="r full"><div style="flex:1.501 1 0"><img src="img/sol-sal-11.webp" srcset="img/sol-sal-11-s.webp 1000w, img/sol-sal-11.webp 2400w" sizes="100vw" width="2400" height="1599" alt="SOL &amp; SAL" loading="lazy" decoding="async"></div></div>
@@ -35,6 +36,6 @@
 <a class="next" href="tame-impala.html"><div><p>Next project</p><h2>Tame Impala</h2></div><span><img src="img/covers-tame-impala.webp" srcset="img/covers-tame-impala-s.webp 1000w, img/covers-tame-impala.webp 1200w" sizes="60vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></span></a>
 </main>
 <div id="sl" aria-hidden="true"><i></i><i></i></div>
-<script src="js/site.js?v=114"></script>
+<script src="js/site.js?v=115"></script>
 </body>
 </html>
