@@ -54,7 +54,7 @@ const ready=p=>{if(!p||p.seen)return;p.seen=1;const l=document.createElement('li
 pns.addEventListener('pointerover',v=>ready(v.target.closest('.pn')));
 pns.addEventListener('click',v=>{const p=v.target.closest('.pn');if(!p||v.button||v.metaKey||v.ctrlKey||v.shiftKey||v.altKey||calm)return;v.preventDefault();if(cur)return;cur=p;ready(p);
 const r=p.getBoundingClientRect(),z=document.createElement('div'),h=document.createElement('div'),im=p.querySelector('img').cloneNode(),n=document.createElement('h3');z.className='zoom';h.className='ph';n.textContent=p.textContent;im.loading='eager';im.decoding='sync';
-h.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;im.style.transform=getComputedStyle(p.querySelector('img')).transform;h.append(im,n);z.append(h);document.body.append(z);z.offsetWidth;im.style.transform='none';
+h.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;h.append(im,n);z.append(h);document.body.append(z);z.offsetWidth;
 z.classList.add('go');h.style.cssText='left:0;top:0;width:100%;height:max(86svh,460px)';
 try{sessionStorage.setItem('slide','photo')}catch(e){}setTimeout(()=>location.href=p.href,1250)});
 addEventListener('pageshow',v=>{if(v.persisted){cur=null;document.querySelectorAll('.zoom').forEach(z=>z.remove());light(null)}});

@@ -33,14 +33,17 @@ a{color:inherit;text-decoration:none}img,video{display:block;width:100%}
 .run li::after{content:"";width:.34em;height:.34em;border-radius:50%;background:currentColor;margin:0 clamp(26px,3vw,52px)}
 @keyframes run{to{transform:translateX(-20%)}}
 /* work */
-.work{background:var(--paper);padding:clamp(72px,10vw,160px) 0 0}
+.work{overflow-x:clip;background:var(--paper);padding:clamp(72px,10vw,160px) 0 0}
 .top{display:grid;grid-template-columns:repeat(12,1fr);align-items:end;padding:0 var(--pad);margin-bottom:clamp(32px,4.5vw,72px)}
 .top h2{grid-column:1/11;font-size:clamp(38px,5.2vw,84px);letter-spacing:-.02em}.top p{grid-column:11/13;justify-self:end}
 .top h2{grid-column:1/9}.top p{grid-column:9/13}
 /* projects: three photographs over four. Hover keeps one lit; a click grows it into the first screen of its own page */
 .pns{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(250px,min(calc(50svh - 62px),42vw),560px);color:var(--cream)}
 .pn{position:relative;grid-column:span 3;overflow:hidden;color:inherit;background:var(--dark);box-shadow:inset 1px 1px rgba(241,231,214,.07)}.pn:nth-child(-n+3){grid-column:span 4}
-.pn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0);transition:clip-path .75s var(--ease),transform .9s cubic-bezier(.2,.6,.2,1)}.pn.lit>img{transform:scale(1.07)}
+.pn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0);transition:clip-path .75s var(--ease)}
+/* the pointed tile itself grows over its neighbours; the ones at the sides grow inwards */
+.pn{transition:transform .6s cubic-bezier(.2,.6,.2,1),z-index 0s .6s;z-index:0}.pn.lit{transform:scale(1.06);z-index:2;transition:transform .6s cubic-bezier(.2,.6,.2,1),z-index 0s}
+.pn:nth-child(1),.pn:nth-child(4){transform-origin:30% 50%}.pn:nth-child(3),.pn:nth-child(7){transform-origin:70% 50%}
 .pn.up>img{clip-path:inset(0 0 100% 0)}.pn.dn>img{clip-path:inset(100% 0 0 0)}
 .pn::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 40%,rgba(26,16,10,.62) 74%,rgba(26,16,10,.9))}
 .pn h3{position:absolute;z-index:2;left:0;right:0;bottom:clamp(16px,1.6vw,28px);padding:0 clamp(16px,1.6vw,28px);font-size:clamp(21px,2vw,36px);line-height:1.12;letter-spacing:-.01em}
@@ -48,7 +51,6 @@ a{color:inherit;text-decoration:none}img,video{display:block;width:100%}
 /* the opening photograph: the layer over the home and the top of a project page are the same picture, to the pixel */
 .zoom{position:fixed;inset:0;z-index:40;overflow:hidden;color:var(--cream)}
 .zoom .ph{position:absolute;overflow:hidden;background:var(--dark);transition:left 1s var(--ease),top 1s var(--ease),width 1s var(--ease),height 1s var(--ease)}
-.ph>img{transition:transform 1s var(--ease)}
 .zoom::after{content:"";position:absolute;inset:86svh 0 0;background:var(--paper);transform:translateY(101%);transition:transform .8s .2s var(--ease)}.zoom.go::after{transform:none}
 .ph>img,.head>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
 .ph::before,.head::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(26,16,10,.68),rgba(26,16,10,.3) 11%,transparent 26%,transparent 48%,rgba(26,16,10,.74))}
@@ -58,7 +60,7 @@ a{color:inherit;text-decoration:none}img,video{display:block;width:100%}
 .dotc{position:fixed;left:0;top:0;z-index:60;width:14px;height:14px;margin:-7px;pointer-events:none;opacity:0;transition:opacity .25s}.dotc.in-use{opacity:1}
 .dotc::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ink);transition:background .2s}.dotc.lt::before{background:var(--cream)}
 .ball,.ball *{cursor:none!important}
-@media(max-width:760px){.pns{grid-auto-rows:58vw}.pn,.pn:nth-child(-n+3){grid-column:span 6}.pn:first-child{grid-column:1/-1}.pn h3{bottom:14px;padding:0 14px;font-size:20px}}
+@media(max-width:760px){.pns{grid-auto-rows:58vw}.pn:nth-child(2n){transform-origin:30% 50%}.pn:nth-child(2n+3){transform-origin:70% 50%}.pn:first-child{transform-origin:50% 50%}.pn,.pn:nth-child(-n+3){grid-column:span 6}.pn:first-child{grid-column:1/-1}.pn h3{bottom:14px;padding:0 14px;font-size:20px}}
 /* about */
 .about{background:var(--paper);padding:clamp(80px,12vw,200px) var(--pad);display:grid;grid-template-columns:repeat(12,1fr);row-gap:clamp(64px,9vw,150px)}
 .about h2{grid-column:1/7;font-size:clamp(38px,5.2vw,84px);letter-spacing:-.02em}
