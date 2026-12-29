@@ -20,7 +20,9 @@ void main(){vec2 u=gl_FragCoord.xy/s.y;float ar=s.x/s.y,wide=smoothstep(.6,1.3,a
 float e=.0035;vec2 P=u*1.05+4.;
 float H=mix(.5,smoothstep(.20,.80,ce(P)),.72),rel=clamp((re(P)-re(P+vec2(e,e*.8)))*.75,-.12,.12);
 /* the sun: a wide slanted patch and a thin one beside it; it follows the pointer */
-float f=mix(.62,1.,wide);vec2 M=vec2(m.x*.12,m.y*.06);
+float f=mix(.62,1.,wide);
+/* on wide screens the light travels with the pointer from edge to edge */
+float base=mix(.60,.70,d),go=m.x>0.?m.x*(1.-base):m.x*base;vec2 M=vec2(mix(m.x*.12,go*ar,wide),m.y*mix(.06,.09,wide));
 float cx=u.x-(u.y-.6)*.62-ar*mix(mix(.50,.60,wide),mix(.56,.70,wide),d)-M.x-M.y*.6-sin(t*.13)*.016;
 float along=u.y+u.x*.62-M.y,yy=u.y-M.y;
 float so=mix(.006,.012,wide)+mix(.022,.040,wide)*smoothstep(1.,.3,yy);
@@ -43,7 +45,7 @@ let mx=0,my=0,tx=0,ty=0,raf=0,prev=0,q=1,slow=0,tm=2;
 const size=()=>{const r=Math.min(devicePixelRatio||1,1.25)*q;c.width=innerWidth*r;c.height=innerHeight*r;gl.viewport(0,0,c.width,c.height)};
 const seen=()=>{if(document.hidden)return false;const a=$('home').getBoundingClientRect(),b=$('contact').getBoundingClientRect();return a.bottom>0||b.top<innerHeight};
 const draw=()=>{const end=$('contact').getBoundingClientRect().top<innerHeight?1:0;gl.uniform2f(us,c.width,c.height);gl.uniform2f(um,mx,my);gl.uniform1f(ut,tm);gl.uniform1f(ud,end);gl.drawArrays(gl.TRIANGLES,0,3)};
-const loop=T=>{raf=0;if(!seen())return;const dt=T-prev;if(dt>30){prev=T;tm+=Math.min(dt,60)/1000;mx+=(tx-mx)*.045;my+=(ty-my)*.045;draw();
+const loop=T=>{raf=0;if(!seen())return;const dt=T-prev;if(dt>30){prev=T;tm+=Math.min(dt,60)/1000;mx+=(tx-mx)*.06;my+=(ty-my)*.06;draw();
  if(dt<400&&dt>62){if(++slow>12&&q>.45){q*=.7;slow=0;size();draw()}}else if(slow)slow--}raf=requestAnimationFrame(loop)};
 tick=()=>{if(calm){if(seen())draw();return}if(!raf&&seen())raf=requestAnimationFrame(loop)};
 addEventListener('pointermove',v=>{tx=v.clientX/innerWidth*2-1;ty=1-v.clientY/innerHeight*2},{passive:true});
