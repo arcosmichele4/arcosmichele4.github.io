@@ -6,9 +6,40 @@ addEventListener('pageshow',v=>{if(v.persisted)sl.className=''});
 let last=scrollY;if(nav)addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-last)>6){nav.classList.toggle('fix',y<last&&y>innerHeight*.9);last=y}},{passive:true});
 /* the floating menu: light over the wall, darker over the pages, away once the contact section is reached */
 const bar=$('bar');if(bar){const f=()=>{const y=bar.offsetTop+bar.offsetHeight/2;bar.classList.toggle('paper',$('home').getBoundingClientRect().bottom<y);bar.classList.toggle('off',$('contact').getBoundingClientRect().top<y)};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
+/* the pointer: it reads how light the spot under it is (section colour, or the photograph itself) and takes the opposite tone */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+const d=document.createElement('div');d.className='dotc';d.setAttribute('aria-hidden','true');document.body.append(d);
+const N=48,maps=new WeakMap(),cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d',{willReadFrequently:true});
+const cl=v=>Math.min(1,Math.max(0,v)),lum=(r,g,b)=>(.299*r+.587*g+.114*b)/255;
+const pixels=e=>{const still=e.tagName=='IMG';if(still&&maps.has(e)&&maps.get(e).s==e.currentSrc)return maps.get(e).p;let p=null;try{g.clearRect(0,0,N,N);g.drawImage(e,0,0,N,N);p=g.getImageData(0,0,N,N).data}catch(x){}if(still&&e.complete)maps.set(e,{s:e.currentSrc,p});return p};
+/* lightness 0-1 of a picture at a screen point, or null where it is see-through */
+const spot=(e,x,y)=>{const w=e.naturalWidth||e.videoWidth||e.width,h=e.naturalHeight||e.videoHeight||e.height,r=e.getBoundingClientRect(),p=w&&h&&r.width?pixels(e):null;if(!p)return null;
+const s=getComputedStyle(e);let W=r.width,H=r.height,L=r.left,T=r.top;if(s.objectFit=='cover'||s.objectFit=='contain'){const k=Math[s.objectFit=='cover'?'max':'min'](W/w,H/h),o=s.objectPosition.split(' ').map(v=>parseFloat(v)/100);L+=(W-w*k)*o[0];T+=(H-h*k)*o[1];W=w*k;H=h*k}
+const i=(Math.floor(cl((y-T)/H)*(N-1))*N+Math.floor(cl((x-L)/W)*(N-1)))*4;return p[i+3]<128?null:lum(p[i],p[i+1],p[i+2])};
+const under=(x,y)=>{if(sl&&sl.classList.contains('go'))return 0;
+for(const e of document.elementsFromPoint(x,y)){
+const f=e.closest('.pn,.head,.ph');
+if(f){const im=f.querySelector('img'),r=f.getBoundingClientRect(),q=(y-r.top)/r.height;if(/100%/.test(getComputedStyle(im).clipPath))return 0;const v=spot(im,x,y);
+return (v==null?.3:v)*(f.matches('.pn')?1-.9*cl((q-.4)/.6):(1-.68*cl(1-q/.26))*(1-.74*cl((q-.48)/.52)))}
+if(/^(IMG|VIDEO|CANVAS)$/.test(e.tagName)&&e.id!='light'){const v=spot(e,x,y);if(v!=null)return v}
+const m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);if(m&&(m[3]===undefined||m[3]>.5))return lum(m[0],m[1],m[2]);
+if(e.matches('.hero,.talk'))return 0}
+return 1};
+let x=0,y=0,X=0,Y=0,on=false,r=0,lt=false,due=false;
+const tone=()=>{due=false;if(!on)return;const v=under(X,Y);lt=lt?v<.58:v<.48;d.classList.toggle('lt',lt);const e=document.elementFromPoint(X,Y);d.classList.toggle('hot',!!e&&!!e.closest('a,button'))};
+const ask=()=>{if(!due){due=true;requestAnimationFrame(tone)}};
+const step=()=>{const k=calm?1:.42;x+=(X-x)*k;y+=(Y-y)*k;d.style.transform=`translate(${x}px,${y}px)`;r=Math.abs(X-x)+Math.abs(Y-y)>.2?requestAnimationFrame(step):0};
+const go=(a,b)=>{X=a;Y=b;if(!on){on=true;x=X;y=Y;root.classList.add('ball');d.classList.add('in-use')}if(!r)r=requestAnimationFrame(step);ask()};
+addEventListener('pointermove',v=>{if(v.pointerType=='mouse')go(v.clientX,v.clientY)},{passive:true});
+addEventListener('scroll',ask,{passive:true});setInterval(ask,250);
+root.addEventListener('mouseleave',()=>{on=false;d.classList.remove('in-use')});
+/* carried from page to page, so it never blinks out between them */
+addEventListener('pagehide',()=>{try{on?sessionStorage.setItem('ball',X+','+Y):sessionStorage.removeItem('ball')}catch(e){}});
+try{const p=sessionStorage.getItem('ball');if(p)go(...p.split(',').map(Number))}catch(e){}
+}
 /* projects */
 const pns=$('pns');if(pns){
-root.classList.add('js');const P=[...pns.children],mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;let lit=null,cur=null;
+const P=[...pns.children];let lit=null,cur=null;
 const hidden=p=>/100%/.test(getComputedStyle(p.querySelector('img')).clipPath);
 const put=(p,k)=>{p.classList.remove('up','dn');if(k)p.classList.add(k)};
 /* light one photograph: it rises into view, the previous one sinks, the rest fold up */
@@ -31,11 +62,6 @@ pns.addEventListener('pointerleave',v=>{if(v.pointerType=='mouse'&&!cur)light(nu
 pns.addEventListener('focusout',v=>{if(!pns.contains(v.relatedTarget)&&!cur&&!pns.matches(':hover'))light(null)});
 /* first sight: the photographs come down one after another */
 if(!calm&&'IntersectionObserver'in window&&pns.getBoundingClientRect().top>innerHeight*.6){P.forEach(p=>put(p,'up'));const o=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;o.disconnect();P.forEach((p,i)=>setTimeout(()=>{if(!lit||p==lit)put(p)},i*90))},{threshold:.25});o.observe(pns)}
-if(mouse){const d=document.createElement('div');d.className='dotc';d.setAttribute('aria-hidden','true');document.body.append(d);let x=0,y=0,X=0,Y=0,on=false,r=0;
-const step=()=>{x+=(X-x)*(calm?1:.28);y+=(Y-y)*(calm?1:.28);d.style.transform=`translate(${x}px,${y}px)`;r=on||Math.abs(X-x)>.5?requestAnimationFrame(step):0};
-const show=t=>{on=pns.contains(t);d.classList.toggle('in-use',on);d.classList.toggle('gap',!t.closest('.pn'))};
-addEventListener('pointermove',v=>{X=v.clientX;Y=v.clientY;const was=on;show(v.target);if(on&&!was){x=X;y=Y}if(on&&!r)r=requestAnimationFrame(step)},{passive:true});
-addEventListener('scroll',()=>{const t=document.elementFromPoint(X,Y);if(t){const was=on;show(t);if(on&&!was){x=X;y=Y;if(!r)r=requestAnimationFrame(step)}}},{passive:true})}
 }
 addEventListener('click',v=>{const a=v.target.closest('a');if(!a||v.defaultPrevented||v.button||v.metaKey||v.ctrlKey||v.shiftKey||v.altKey||a.target)return;
 if(a.origin!=location.origin||a.protocol=='mailto:'||a.pathname==location.pathname&&a.hash||calm)return;
