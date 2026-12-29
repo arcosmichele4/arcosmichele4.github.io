@@ -33,7 +33,7 @@ pns.addEventListener('focusout',v=>{if(!pns.contains(v.relatedTarget)&&!cur&&!pn
 if(!calm&&'IntersectionObserver'in window&&pns.getBoundingClientRect().top>innerHeight*.6){P.forEach(p=>put(p,'up'));const o=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;o.disconnect();P.forEach((p,i)=>setTimeout(()=>{if(!lit||p==lit)put(p)},i*90))},{threshold:.25});o.observe(pns)}
 if(mouse){const d=document.createElement('div');d.className='dotc';d.setAttribute('aria-hidden','true');document.body.append(d);let x=0,y=0,X=0,Y=0,on=false,r=0;
 const step=()=>{x+=(X-x)*(calm?1:.28);y+=(Y-y)*(calm?1:.28);d.style.transform=`translate(${x}px,${y}px)`;r=on||Math.abs(X-x)>.5?requestAnimationFrame(step):0};
-const show=t=>{on=pns.contains(t);d.classList.toggle('in-use',on)};
+const show=t=>{on=pns.contains(t);d.classList.toggle('in-use',on);d.classList.toggle('gap',!t.closest('.pn'))};
 addEventListener('pointermove',v=>{X=v.clientX;Y=v.clientY;const was=on;show(v.target);if(on&&!was){x=X;y=Y}if(on&&!r)r=requestAnimationFrame(step)},{passive:true});
 addEventListener('scroll',()=>{const t=document.elementFromPoint(X,Y);if(t){const was=on;show(t);if(on&&!was){x=X;y=Y;if(!r)r=requestAnimationFrame(step)}}},{passive:true})}
 }
