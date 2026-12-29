@@ -45,7 +45,7 @@ const put=(p,k)=>{p.classList.remove('up','dn');if(k)p.classList.add(k)};
 /* light one photograph: it rises into view, the previous one sinks, the rest fold up */
 const light=p=>{if(p==lit)return;const im=p&&p.querySelector('img');
 if(!p){P.forEach(q=>{if(q!=lit&&hidden(q)){const i=q.querySelector('img');i.style.transition='none';put(q,'up');i.offsetWidth;i.style.transition=''}put(q)})}
-else{if(lit){if(hidden(p)){im.style.transition='none';put(p,'dn');im.offsetWidth;im.style.transition=''}put(lit,'dn')}else P.forEach(q=>q!=p&&put(q,'up'));put(p)}lit=p};
+else{if(lit){if(hidden(p)){im.style.transition='none';put(p,'dn');im.offsetWidth;im.style.transition=''}put(lit,'dn')}else P.forEach(q=>q!=p&&put(q,'up'));put(p)}if(lit)lit.classList.remove('lit');if(p)p.classList.add('lit');lit=p};
 let mx=null,my=null;addEventListener('pointermove',v=>{const moved=mx!=null&&(v.clientX!=mx||v.clientY!=my);mx=v.clientX;my=v.clientY;/* only a real move counts, not the page scrolling under a still mouse */
 if(moved&&v.pointerType=='mouse'&&!cur){const p=v.target.closest('.pn');if(p)light(p)}},{passive:true});
 pns.addEventListener('focusin',v=>{if(v.target.matches(':focus-visible'))light(v.target.closest('.pn'))});
@@ -54,7 +54,7 @@ const ready=p=>{if(!p||p.seen)return;p.seen=1;const l=document.createElement('li
 pns.addEventListener('pointerover',v=>ready(v.target.closest('.pn')));
 pns.addEventListener('click',v=>{const p=v.target.closest('.pn');if(!p||v.button||v.metaKey||v.ctrlKey||v.shiftKey||v.altKey||calm)return;v.preventDefault();if(cur)return;cur=p;ready(p);
 const r=p.getBoundingClientRect(),z=document.createElement('div'),h=document.createElement('div'),im=p.querySelector('img').cloneNode(),n=document.createElement('h3');z.className='zoom';h.className='ph';n.textContent=p.textContent;im.loading='eager';im.decoding='sync';
-h.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;h.append(im,n);z.append(h);document.body.append(z);z.offsetWidth;
+h.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;im.style.transform=getComputedStyle(p.querySelector('img')).transform;h.append(im,n);z.append(h);document.body.append(z);z.offsetWidth;im.style.transform='none';
 z.classList.add('go');h.style.cssText='left:0;top:0;width:100%;height:max(86svh,460px)';
 try{sessionStorage.setItem('slide','photo')}catch(e){}setTimeout(()=>location.href=p.href,1250)});
 addEventListener('pageshow',v=>{if(v.persisted){cur=null;document.querySelectorAll('.zoom').forEach(z=>z.remove());light(null)}});
