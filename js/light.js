@@ -1,44 +1,51 @@
-/* the light: a plaster surface, two soft openings, leaves moving in front of them */
+/* the light: walnut slats, with low evening sun raking across them */
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let tick=()=>{};
 {const c=$('light'),gl=c.getContext('webgl',{antialias:false,alpha:false});
 if(gl){
-const L=document.createElement('canvas');L.width=L.height=1024;const x=L.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1024,1024);
-let sd=5;const R=()=>(sd=sd*16807%2147483647)/2147483647;
-const leaf=(X,Y,a,l)=>{x.save();x.translate(X,Y);x.rotate(a);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(l*.35,-l*.13,l,0);x.quadraticCurveTo(l*.35,l*.13,0,0);x.fill();x.restore()};
-x.fillStyle=x.strokeStyle='#000';x.lineCap='round';
-for(let s=0;s<7;s++){let X=R()*1024,Y=1060,a=-Math.PI/2+(R()-.5)*.35;const bend=(R()-.42)*.035;
- for(let i=0;i<26;i++){const X2=X+Math.cos(a)*46,Y2=Y+Math.sin(a)*46;x.lineWidth=5-i*.16;x.beginPath();x.moveTo(X,Y);x.lineTo(X2,Y2);x.stroke();X=X2;Y=Y2;a+=bend;
- if(i>3)for(let k=0;k<3;k++)if(R()>.42){const d=R()>.5?1:-1;leaf(X,Y,a+d*(.5+R()*1.1),95+R()*120)}}}
 const V='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-const F=`precision highp float;uniform vec2 s,m;uniform float t,d;uniform sampler2D q;
+const F=`precision highp float;uniform vec2 s,m;uniform float t,d;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-float fb(vec2 p){float a=.5,v=0.;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
-float ht(vec2 p){p+=vec2(n(p*3.),n(p*3.+9.))*.12;return fb(p*vec2(1.7,2.6))*.9+n(p*vec2(9.,13.))*.10+n(p*31.)*.028+n(p*83.)*.008;}
-float sh(vec2 p,float b){float v=0.;for(int i=0;i<8;i++){float a=float(i)*.785;v+=texture2D(q,p+vec2(cos(a),sin(a))*b*(.45+.55*mod(float(i),2.)),b*150.).r;}return v/8.;}
-float box(vec2 p,vec2 c,vec2 r,float e){vec2 a=abs(p-c)-r;return (1.-smoothstep(-e,e,a.x))*(1.-smoothstep(-e,e,a.y));}
-void main(){vec2 u=gl_FragCoord.xy/s.y;float ar=s.x/s.y;
-float H=ht(u),dx=ht(u+vec2(.006,0.))-H,dy=ht(u+vec2(0.,.006))-H;float rel=(dx*-1.+dy*.7)*3.8;
-vec2 c=u-vec2(ar*mix(.645,.70,d)+m.x*.035,mix(.60,.52,d)+m.y*.025);c.x+=c.y*mix(.10,.30,d);
-float k=min(ar,1.5);
-float w=box(c,vec2(-.02*k,.02),vec2(.105*k,.27),.018)+box(c,vec2(.235*k,.03),vec2(.10*k,.25),.05)*.62;
-w+=box(c,vec2(-.23*k,.0),vec2(.06*k,.23),.075)*.2;
-vec2 lp=vec2(c.x*.95+.42+sin(t*.23+u.y*1.6)*.014,.52+c.y*.95+sin(t*.31+u.x*2.)*.007);
-float lf=mix(sh(lp*.82,.0045),sh(lp*.62+.13,.017),.38);
-w*=mix(.16,1.,smoothstep(.12,.92,lf));
-w*=mix(1.,.72,d)*(1.+.035*sin(t*.4));
-float glow=exp(-dot(c*vec2(1.1,1.35),c*vec2(1.1,1.35))*3.4);
-vec3 wall=mix(vec3(.058,.036,.023),vec3(.115,.072,.046),H);
-vec3 warm=mix(vec3(1.,.70,.42),vec3(1.,.50,.24),d);
-vec3 o=wall*(1.+rel*1.3)+wall*warm*glow*2.6*(1.+rel*1.6)+mix(vec3(.62,.41,.235),vec3(.55,.29,.13),d)*w*(.82+H*.34+rel*1.7);
-o*=mix(.72,1.,smoothstep(-.1,.75,u.y))*(1.-.32*pow(abs(u.x/ar-.55)*1.5,2.));
-o=pow(o,vec3(.88));o+=(h(gl_FragCoord.xy+fract(t))-.5)*.016;gl_FragColor=vec4(o,1.);}`;
+float fb(vec2 p){float a=.5,v=0.;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+7.1;a*=.5;}return v;}
+/* a swath of sun: diagonal, soft at its edges */
+float sun(vec2 p,float a,float b,float e){return smoothstep(a-e,a+e,p.x)*(1.-smoothstep(b-e*1.5,b+e*1.5,p.x));}
+void main(){vec2 u=gl_FragCoord.xy/s.y;float ar=s.x/s.y,px=1./s.y;
+float W=.118,X=u.x/W,id=floor(X),f=fract(X),r=h(vec2(id,3.7)),r2=h(vec2(id,9.1));
+/* slat profile: flat face, rounded edges, a dark joint */
+float x=(f-.5)*2.,ax=abs(x),g=.90;
+float face=1.-smoothstep(g-px/W*2.,g+px/W*2.,ax);
+float ed=smoothstep(.62,g,ax);float nx=sign(x)*ed*ed*.95;float z=(1.-ed*ed*.5)*face;
+/* walnut grain, different in every slat */
+vec2 w=vec2((f-.5)*W,u.y+r*31.);
+float wob=(fb(vec2(w.x*7.+r*50.,w.y*1.3))-.5)*.06+(n(vec2(w.x*30.,w.y*3.+r2*9.))-.5)*.008;
+float cx=(r2-.5)*.16,yy=(fract(r*7.)-.5)*1.4+.5-u.y;
+float ring=length(vec2(w.x-cx+wob,yy*.085))*mix(85.,125.,r);
+float rg=fract(ring);rg=smoothstep(0.,.75,rg)*(1.-smoothstep(.86,1.,rg));
+float fine=n(vec2(w.x*900.+r*70.,w.y*9.)),pore=smoothstep(.72,.95,n(vec2(w.x*1300.+r*20.,w.y*22.)));
+float tone=fb(vec2(w.x*18.+r*9.,w.y*.9));
+vec3 wood=mix(vec3(.50,.325,.200),vec3(.335,.200,.118),rg*.50+(tone-.45)*.7);
+wood*=(.89+.20*fine)*(1.-pore*.18)*mix(.84,1.10,r2);
+/* the sun moves slowly; its edge steps where the wood recedes */
+vec2 c=u-vec2(ar*mix(.69,.87,d)+m.x*.04,mix(.56,.50,d)+m.y*.025);float k=min(ar,1.5);
+c.x+=c.y*mix(.62,.95,d)+(1.-z)*.05+sin(t*.12)*.022;
+float so=.024+.03*smoothstep(-.3,.4,-c.y);
+float L=sun(c,-.17*k,.10*k,so)+sun(c,.145*k,.205*k,so)*.8+sun(c,-.27*k,-.235*k,so*1.3)*.3;
+L*=smoothstep(-.42,-.06,u.y-.62)*(1.-smoothstep(.80,.93,u.y))*(1.+.03*sin(t*.4));
+float rake=clamp(.80-nx*.75,0.,1.6);
+float glow=exp(-dot(c*vec2(1.1,1.),c*vec2(1.1,1.))*2.6);
+vec3 warm=mix(vec3(1.,.80,.57),vec3(1.,.62,.38),d);
+vec3 o=wood*vec3(.165,.135,.115)*(1.-nx*.45);
+o+=wood*warm*glow*.34*(1.-nx*.8);
+o+=wood*warm*L*rake*mix(2.25,1.75,d);
+o+=warm*L*pow(clamp(1.-abs(nx+.42)*2.2,0.,1.),3.)*.12;
+o*=mix(.22,1.,face);
+o*=mix(.60,1.,smoothstep(-.05,.65,u.y))*(1.-.30*pow(abs(u.x/ar-.58)*1.5,2.));
+o=o/(1.+o*.22);o=pow(o,vec3(.92));o+=(h(gl_FragCoord.xy*.37+fract(t))-.5)*.014;gl_FragColor=vec4(o,1.);}`;
 const mk=(T,S)=>{const o=gl.createShader(T);gl.shaderSource(o,S);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
 const g=gl.createProgram();gl.attachShader(g,mk(gl.VERTEX_SHADER,V));gl.attachShader(g,mk(gl.FRAGMENT_SHADER,F));gl.linkProgram(g);gl.useProgram(g);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(g,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(g,'p'),2,gl.FLOAT,false,0,0);
-gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,L);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
 const U=k=>gl.getUniformLocation(g,k),us=U('s'),um=U('m'),ut=U('t'),ud=U('d');
 let mx=0,my=0,tx=0,ty=0,raf=0,prev=0,q=1,slow=0,tm=2;
 const size=()=>{const r=Math.min(devicePixelRatio||1,1.25)*q;c.width=innerWidth*r;c.height=innerHeight*r;gl.viewport(0,0,c.width,c.height)};
