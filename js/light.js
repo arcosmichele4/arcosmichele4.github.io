@@ -28,7 +28,7 @@ float along=u.y+u.x*.62-M.y,yy=u.y-M.y;
 float so=mix(.006,.012,wide)+mix(.022,.040,wide)*smoothstep(1.,.3,yy);
 float a=smoothstep(-so,so,cx+.20*f)*(1.-smoothstep(-so,so,cx-.17*f));
 a+=smoothstep(-so,so,cx-.215*f)*(1.-smoothstep(-so,so,cx-.30*f))*.72;
-a*=smoothstep(.27,.50,yy)*(1.-smoothstep(.80,.96,u.y)*.9);
+a*=smoothstep(mix(.10,.27,d),mix(.36,.50,d),yy)*(1.-smoothstep(.80,.96,u.y)*.9);
 float L=a*mix(.56,1.,shade(vec2(cx,along)+9.,1.45));
 vec3 warm=vec3(1.,.71,.49);
 vec3 cw=mix(vec3(.365,.262,.182),vec3(.72,.555,.41),H);

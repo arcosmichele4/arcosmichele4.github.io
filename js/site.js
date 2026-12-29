@@ -4,6 +4,8 @@ const $=i=>document.getElementById(i),root=document.documentElement,sl=$('sl'),n
 if(root.classList.contains('enter')){sl.classList.add('go');requestAnimationFrame(()=>requestAnimationFrame(()=>{root.classList.remove('enter');setTimeout(()=>sl.classList.remove('go'),700)}))}
 addEventListener('pageshow',v=>{if(v.persisted)sl.className=''});
 let last=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-last)>6){nav.classList.toggle('fix',y<last&&y>innerHeight*.9);last=y}},{passive:true});
+/* the floating menu: light over the wall, darker over the pages, away once the contact section is reached */
+const bar=$('bar');if(bar){const f=()=>{const y=bar.offsetTop+bar.offsetHeight/2;bar.classList.toggle('paper',$('home').getBoundingClientRect().bottom<y);bar.classList.toggle('off',$('contact').getBoundingClientRect().top<y)};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 const doors=$('doors'),cap=$('cap');let touch=false;
 const open=d=>{if(d.classList.contains('on'))return;[...doors.children].forEach(x=>x.classList.toggle('on',x==d));const [a,t,b]=cap.children;a.firstChild.textContent=d.dataset.n;t.textContent=d.dataset.k;a.href=b.href=d.href};
 if(doors){doors.addEventListener('pointerover',v=>{const a=v.target.closest('a');if(a&&v.pointerType=='mouse')open(a)});
